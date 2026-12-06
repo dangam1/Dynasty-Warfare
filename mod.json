@@ -1,0 +1,11 @@
+{
+  "name": "Dynasty & Warfare",
+  "GUID": "ModAuthor.DynastyWarfare",
+  "author": "Dynasty & Warfare Project",
+  "version": "0.5.3",
+  "description": "Adds manual clan heirs, branch-clan lineage, and kingdom resident integration.",
+  "iconPath": "icon.png",
+  "Dependencies": [],
+  "OptionalDependencies": [],
+  "IncompatibleWith": []
+}

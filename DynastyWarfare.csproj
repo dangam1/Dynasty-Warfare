@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>DynastyWarfare</RootNamespace>
+    <AssemblyName>DynastyWarfare</AssemblyName>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <LangVersion>11</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+
+    <!-- Override these properties for non-default Steam library locations. -->
+    <WorldBoxDir Condition="'$(WorldBoxDir)' == ''">$(MSBuildThisFileDirectory)..\..</WorldBoxDir>
+    <WorldBoxDir>$([System.IO.Path]::GetFullPath('$(WorldBoxDir)'))</WorldBoxDir>
+    <NmlDllPath Condition="'$(NmlDllPath)' == ''">$(WorldBoxDir)\worldbox_Data\StreamingAssets\mods\NeoModLoader.dll</NmlDllPath>
+    <PublicizedAssemblyPath Condition="'$(PublicizedAssemblyPath)' == ''">$(WorldBoxDir)\worldbox_Data\StreamingAssets\mods\NML\Assembly-CSharp-Publicized.dll</PublicizedAssemblyPath>
+    <UnityManagedDir Condition="'$(UnityManagedDir)' == ''">$(WorldBoxDir)\worldbox_Data\Managed</UnityManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="NeoModLoader">
+      <HintPath>$(NmlDllPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(PublicizedAssemblyPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(UnityManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(UnityManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(UnityManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(UnityManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="mod.json" />
+    <Content Include="default_config.json" />
+    <Content Include="icon.png" />
+    <Content Include="Locales\**\*.json" />
+    <Content Include="Data\**\*.json" />
+  </ItemGroup>
+
+  <Target Name="ValidateWorldBoxReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(NmlDllPath)')"
+           Text="NeoModLoader.dll not found. Set NmlDllPath or WorldBoxDir. Current: $(NmlDllPath)" />
+    <Error Condition="!Exists('$(PublicizedAssemblyPath)')"
+           Text="Assembly-CSharp-Publicized.dll not found. Set PublicizedAssemblyPath to the NML-generated publicized assembly." />
+    <Error Condition="!Exists('$(UnityManagedDir)\UnityEngine.dll')"
+           Text="UnityEngine.dll not found under UnityManagedDir." />
+    <Error Condition="!Exists('$(UnityManagedDir)\UnityEngine.CoreModule.dll')"
+           Text="UnityEngine.CoreModule.dll not found under UnityManagedDir." />
+    <Error Condition="!Exists('$(UnityManagedDir)\UnityEngine.UI.dll')"
+           Text="UnityEngine.UI.dll not found under UnityManagedDir." />
+  </Target>
+</Project>
