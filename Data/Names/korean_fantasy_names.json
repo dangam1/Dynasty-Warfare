@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "notes": "Starter name pool. These lists are data drafts and are not wired into the live naming pipeline yet.",
+  "kingdomPrefixes": ["천명", "북천", "창룡", "백야", "현월", "태화", "운령", "청하"],
+  "kingdomSuffixes": ["제국", "왕국", "연맹", "공국"],
+  "clanSurnames": ["남궁", "제갈", "모용", "황보", "독고", "사마", "서문", "백", "천", "윤", "진", "하"],
+  "givenNamesMale": ["천무진", "서휘", "백현", "윤강", "진우혁", "하륜", "도연", "무영"],
+  "givenNamesFemale": ["서윤", "연화", "설아", "백린", "하연", "유란", "채령", "은설"]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "status": "design-draft-not-applied",
+  "strategies": [
+    { "id": "reconnaissance", "name": "정찰", "description": "일부 병력을 분리해 적의 위치와 규모를 파악한다.", "leaderStats": ["intelligence"] },
+    { "id": "staggered_deployment", "name": "축차투입", "description": "병력을 여러 차례로 나눠 순차적으로 전투에 투입한다.", "leaderStats": ["leadership", "command"] },
+    { "id": "pincer", "name": "협공·포위", "description": "서로 다른 방향의 부대가 같은 목표를 공격한다.", "leaderStats": ["leadership", "command"] },
+    { "id": "concentrated_attack", "name": "집중 공격", "description": "주력을 하나의 목표 지점에 집중한다.", "leaderStats": ["command"] },
+    { "id": "defense", "name": "지역 방어", "description": "지정 지역을 중심으로 방어한다.", "leaderStats": [] },
+    { "id": "retreat", "name": "후퇴", "description": "전투가 불리할 때 부대를 보존하며 철수한다.", "leaderStats": ["intelligence", "command"] }
+  ]
+}
